@@ -1,25 +1,23 @@
 const pool=require("../config/db")
 const getAllCampaigns=async()=>{
     const result=await pool.query(
-        `SELECT*FROM campaign_master_table c
-         LEFT JOIN campaign_amenities a 
-         ON c.id=a.campaign_id
-         LEFT JOIN campaign_hero_data h
-         ON c.id=h.campaign_id
-         LEFT JOIN campaign_project_highlights ph
-         ON c.id=ph.campaign_id
-        LEFT JOIN campaign_project_benefits pb
-         ON c.id=pb.campaign_id
-         LEFT JOIN campaign_size_floor s
-         ON c.id=s.campaign_id
-         LEFT JOIN campaign_social_infra_group sig
-         ON c.id=sig.campaign_id
-         LEFT JOIN campaign_project_overview po
-         ON c.id=po.campaign_id
-         
-
-
-         `)
+        `SELECT
+            c.*,
+            COALESCE(a.items,   '[]') AS amenities,
+            COALESCE(ph.items,  '[]') AS project_highlights,
+            COALESCE(pb.items,  '[]') AS project_benefits,
+            COALESCE(s.items,   '[]') AS size_floor,
+            COALESCE(sig.items, '[]') AS social_infra_group,
+            COALESCE(po.items,  '[]') AS project_overview,
+            h.hero_data AS hero_data
+         FROM campaign_master_table c
+         LEFT JOIN (SELECT campaign_id, json_agg(campaign_amenities.*)          AS items FROM campaign_amenities          GROUP BY campaign_id) a   ON c.id=a.campaign_id
+         LEFT JOIN (SELECT campaign_id, json_agg(campaign_project_highlights.*) AS items FROM campaign_project_highlights GROUP BY campaign_id) ph  ON c.id=ph.campaign_id
+         LEFT JOIN (SELECT campaign_id, json_agg(campaign_project_benefits.*)   AS items FROM campaign_project_benefits   GROUP BY campaign_id) pb  ON c.id=pb.campaign_id
+         LEFT JOIN (SELECT campaign_id, json_agg(campaign_size_floor.*)         AS items FROM campaign_size_floor         GROUP BY campaign_id) s   ON c.id=s.campaign_id
+         LEFT JOIN (SELECT campaign_id, json_agg(campaign_social_infra_group.*) AS items FROM campaign_social_infra_group GROUP BY campaign_id) sig ON c.id=sig.campaign_id
+         LEFT JOIN (SELECT campaign_id, json_agg(campaign_project_overview.*)   AS items FROM campaign_project_overview   GROUP BY campaign_id) po  ON c.id=po.campaign_id
+         LEFT JOIN campaign_hero_data h ON c.id=h.campaign_id`)
     return result.rows
 }
 
@@ -65,4 +63,3 @@ module.exports={
     getAllProjectOverview
 
 }
-
