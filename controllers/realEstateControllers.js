@@ -6,7 +6,7 @@ const {
   getAllProjectHighlights,
   getAllProjectBenefits,
   getAllProjectOverview,
-  searchCampaign
+  searchCampaign,
 } = require("../models/realEstateModel");
 
 const getCampaigns = async (req, res) => {
@@ -95,15 +95,18 @@ const getProjectOverview = async (res) => {
   }
 };
 const searchbyCampaign = async (req, res) => {
-    try {
-        const { keyword } = req.query;
+  try {
+    const { keyword, page, pageSize } = req.query;
+    const data = await searchCampaign(
+      keyword,
+      Number(page) || 1,
+      Number(pageSize) || 20,
+    );
 
-        const data = await searchCampaign(keyword);
-
-        res.status(200).json(data);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+    res.status(200).json(data);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
 module.exports = {
   getCampaigns,
@@ -113,5 +116,5 @@ module.exports = {
   getProjectHighlights,
   getProjectBenefits,
   getProjectOverview,
-  searchbyCampaign
+  searchbyCampaign,
 };
