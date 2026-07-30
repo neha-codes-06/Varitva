@@ -1,6 +1,5 @@
 const pool = require("../config/db");
 
-
 const getAllCampaigns = async () => {
   const result = await pool.query(
     `SELECT c.id,c.title,c.address,
@@ -40,7 +39,7 @@ const getAllCampaigns = async () => {
 };
 
 const searchCampaign = async (search, page = 1, pageSize = 20) => {
-  const searchValue = `%${search}%`
+  const searchValue = `%${search}%`;
   const offset = (page - 1) * pageSize;
 
   const result = await pool.query(
@@ -131,7 +130,7 @@ const searchCampaign = async (search, page = 1, pageSize = 20) => {
     ORDER BY c.id
     LIMIT $2 OFFSET $3
     `,
-    [searchValue, pageSize, offset]
+    [searchValue, pageSize, offset],
   );
 
   return result.rows;
@@ -178,6 +177,5 @@ module.exports = {
   getAllProjectHighlights,
   getAllProjectBenefits,
   getAllProjectOverview,
-  searchCampaign
- 
+  searchCampaign,
 };

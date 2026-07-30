@@ -58,7 +58,7 @@ const getLocations = async (req, res) => {
   }
 };
 
-const getProjectHighlights = async (res) => {
+const getProjectHighlights = async (req, res) => {
   try {
     const data = await getAllProjectHighlights();
     res.status(200).json({
@@ -70,7 +70,7 @@ const getProjectHighlights = async (res) => {
     });
   }
 };
-const getProjectBenefits = async (res) => {
+const getProjectBenefits = async (req, res) => {
   try {
     const data = await getAllProjectBenefits();
     res.status(200).json({
@@ -82,7 +82,7 @@ const getProjectBenefits = async (res) => {
     });
   }
 };
-const getProjectOverview = async (res) => {
+const getProjectOverview = async (req, res) => {
   try {
     const data = await getAllProjectOverview();
     res.status(200).json({
